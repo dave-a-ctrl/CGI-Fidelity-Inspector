@@ -1,6 +1,26 @@
 # CGI Fidelity Inspector
 
+![A nine-pixel shift measured at 8.97 px, with a paint color change](media/demo.gif)
+
+[Video · 6 seconds](media/demo.mp4) · [Still image](media/cover.png) · [Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl)
+
 How much of a product survives a generative edit? This Python tool compares a reference render with an edited frame and a white-on-black paint mask.
+
+## Lighting study · copper coupe
+
+![Strip lighting and softbox edit above the difference map and edge overlay](media/review.png)
+
+The edit requested softer reflections on the hood and door. The inspector estimated a shift of **1.90 px left and 1.26 px down**, with an SSIM of **0.622**. Notice the bright patches on the windshield and door. A change in illumination can move visible edges even when the underlying shape stays fixed. These scores alone cannot establish geometry drift.
+
+Both frames are ImageGen illustrations of a fictional coupe. The mask selects saturated copper pixels in the reference body region. The report crops to the paint area.
+
+~~~sh
+python inspect_cgi.py media/coupe.png media/softbox.png media/paint.png review.png
+~~~
+
+[Reference](media/coupe.png) · [Edited frame](media/softbox.png) · [Mask](media/paint.png) · [Measurements](media/metrics.json)
+
+## Calibration · synthetic door
 
 ![Synthetic panel before and after a nine-pixel shift, with amplified differences and edge overlay](comparison.png)
 
@@ -28,4 +48,4 @@ The synthetic panel moves nine pixels right and changes paint color. The demo ch
 
 Use equal-size 8-bit sRGB frames and a grayscale mask. Keep framing and exposure fixed. A shift can inflate color error because comparisons use the original pixel positions. A high score can still hide a changed badge. Inspect small features separately.
 
-Adapted from my automotive render QA workflow. This public subset runs on the CPU and uses synthetic data. Developed with AI assistance.
+Adapted from my automotive render QA workflow. This demonstration runs on the CPU and uses synthetic data. Developed with AI assistance.
