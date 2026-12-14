@@ -6,6 +6,10 @@
 
 How much of a product survives a generative edit? This Python tool compares a reference render with an edited frame and a white-on-black paint mask.
 
+## My contribution
+
+I wanted to know when an image edit moves a product detail. I chose a known nine-pixel offset as a control and paired the displacement estimate with an edge overlay so an artist can check the result visually.
+
 ## Lighting study · copper coupe
 
 ![Strip lighting and softbox edit above the difference map and edge overlay](media/review.png)
@@ -22,7 +26,7 @@ python inspect_cgi.py media/coupe.png media/softbox.png media/paint.png review.p
 
 ## Calibration · synthetic door
 
-![Synthetic panel before and after a nine-pixel shift, with amplified differences and edge overlay](comparison.png)
+![Synthetic panel before and after a nine-pixel shift, with amplified differences and edge overlay](examples/comparison.png)
 
 **Top** · Reference and candidate. **Bottom** · Absolute difference amplified 4× and edge overlay. Red marks reference edges, green marks candidate edges, and yellow indicates overlap.
 
@@ -31,10 +35,10 @@ python inspect_cgi.py media/coupe.png media/softbox.png media/paint.png review.p
 ~~~sh
 python -m pip install -r requirements.txt
 python demo.py
-python inspect_cgi.py reference.png candidate.png mask.png review.png > metrics.json
+python inspect_cgi.py examples/reference.png examples/candidate.png examples/mask.png review.png > metrics.json
 ~~~
 
-The synthetic panel moves nine pixels right and changes paint color. The demo checks the recovered translation against that known offset and verifies an identical-image control. Running it regenerates the four bundled PNGs.
+The synthetic panel moves nine pixels right and changes paint color. The demo checks the recovered translation against that known offset and verifies an identical-image control. Running it regenerates the four PNGs in [examples](examples/).
 
 ## Reading the report
 
@@ -49,3 +53,11 @@ The synthetic panel moves nine pixels right and changes paint color. The demo ch
 Use equal-size 8-bit sRGB frames and a grayscale mask. Keep framing and exposure fixed. A shift can inflate color error because comparisons use the original pixel positions. A high score can still hide a changed badge. Inspect small features separately.
 
 Adapted from my automotive render QA workflow. This demonstration runs on the CPU and uses synthetic data. Developed with AI assistance.
+
+## Tests
+
+Run `python -m unittest -v` from the repository root.
+
+## Usage rights
+
+The [MIT license](LICENSE) covers my Python code, tests and original code examples. Documentation, artwork, images and video are excluded from the code license. All rights reserved where applicable. Third-party components retain their own licenses.

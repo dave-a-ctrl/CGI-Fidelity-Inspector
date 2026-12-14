@@ -1,4 +1,6 @@
 """A controlled translation and paint change on a synthetic test panel."""
+from pathlib import Path
+
 import cv2
 import numpy as np
 from inspect_cgi import compare
@@ -22,7 +24,11 @@ baseline, _ = compare(ref, ref, mask)
 assert baseline["ssim"] == 1 and baseline["median_delta_e00"] == 0
 result, sheet = compare(ref, edit, mask)
 assert abs(result["dx_px"] - 9) < 1 and result["median_delta_e00"] > 5
+output = Path(__file__).resolve().parent / "examples"
+output.mkdir(exist_ok=True)
 for name, image in zip(("reference", "candidate", "mask", "comparison"),
                        (ref, edit, mask, sheet)):
-    assert cv2.imwrite(name + ".png", image)
+    path = output / (name + ".png")
+    if not cv2.imwrite(str(path), image):
+        raise OSError(path)
 print(result)
