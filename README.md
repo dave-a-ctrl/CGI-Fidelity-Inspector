@@ -2,35 +2,29 @@
 
 [![Image checks](https://github.com/dave-a-ctrl/CGI-Fidelity-Inspector/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/dave-a-ctrl/CGI-Fidelity-Inspector/actions/workflows/checks.yml)
 
-![A nine-pixel shift measured at 8.97 px, with a paint color change](media/cover.png)
+[Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl) · [Run the review](#review-an-ai-edit) · [Calibration](#translation-benchmark)
 
-[Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl)
+An AI lighting edit can soften a reflection and redraw a wheel spoke in the same pass. I compare the details that should survive the edit before deciding whether to keep the result.
 
-How much of a product survives a generative edit? This Python tool compares a reference render with an edited frame and a white-on-black paint mask.
+![Reference and AI-edited front rim side by side in the detail report](media/rim-review.png)
 
-## My contribution
+In this fictional coupe study, I asked for softer lighting. Check the spoke ends near the hub. **14.15% of reference edge pixels** on the front rim had no match within two pixels in the edit. The reverse check found **8.78%** unmatched in the edit. These figures describe edge pixels. They cannot tell how many spokes changed or whether to approve the image.
 
-I wanted to know when an image edit moves a product detail. I chose a known nine-pixel offset as a control and paired the displacement estimate with an edge overlay so an artist can check the result visually.
-
-## Corvette C7 · Difference map
-
-| Before placement correction | After placement correction |
-|---|---|
-| ![Original Corvette pose](https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-before.jpg) | ![Adjusted Corvette pose](https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-after.jpg) |
-
-![Mean absolute change across both wheels, side sill and roof line](media/contact-map.png)
-
-The body moved when I adjusted its pose on a banked road. The wheels, sill and roofline show strong changes against a relatively stable background. See the [four tire close-ups and scene measurements](https://github.com/dave-a-ctrl/Unreal-Automotive-Pipeline#four-tire-contacts) to check why the car moved.
-
-The chart averages absolute channel differences over 24 × 24 pixel tiles in two 3840 × 2160 Unreal renders. The full-frame mean was **6.033 on a 0–255 scale**. Yellow marks tiles at or above 40. Reflections, sampling noise and JPEG compression contribute too. Pixel differences alone cannot establish physical clearance or photorealism.
-
-After installing the requirements, reproduce the measurement using the published 4K files.
+## Review an AI edit
 
 ~~~sh
-curl -fL https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-before.jpg -o before.jpg
-curl -fL https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-after.jpg -o after.jpg
-python contact_map.py before.jpg after.jpg
+python -m pip install -r requirements.txt
+python review_details.py media/coupe.png media/softbox.png media/details.json --html review.html > details-report.json
 ~~~
+
+Open `review.html` locally. It shows the two rims, headlamp and grille side by side with their reference views. Both full images are embedded in the file. Keep the report private when using production renders.
+
+1. Export two aligned PNG or JPEG files at the same size and framing. Check camera alignment before interpreting the numbers.
+2. Copy [details.json](media/details.json) and mark the details that must stay faithful. Each rectangle is `[left, top, width, height]` in pixels from the top left. For example, add a badge or a door seam. Leave out areas where a change is intentional.
+3. Replace the three input paths above. Use `--tolerance 2` to allow a two-pixel search radius, or adjust it for the output resolution.
+4. Compare the shapes by eye. Look for altered spoke patterns, lamp outlines and panel gaps. Check suspicious changes against the original render before approving the edit.
+
+**Missing** measures the share of reference edges without a nearby edited edge. **Added** reverses the search. Each region is evaluated independently using grayscale Canny edges. A blank source region returns `null` for that direction. Repeating patterns can hide changes, and highlights can create false alarms. The tool runs on CPU and requires no model or external service.
 
 ## Lighting study · copper coupe
 
