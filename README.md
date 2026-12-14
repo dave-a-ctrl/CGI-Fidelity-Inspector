@@ -56,6 +56,21 @@ Use equal-size 8-bit sRGB frames and a grayscale mask. Keep framing and exposure
 
 Adapted from my automotive render QA workflow. This demonstration runs on the CPU and uses synthetic data. Developed with AI assistance.
 
+## Translation benchmark
+
+Run `python benchmark.py` after installing the requirements. The script shifts the same 520 × 200 synthetic panel by known integer offsets with NumPy roll, keeping the mask fixed and the paint unchanged. Positive X points right and positive Y points down. Error is the Euclidean distance between the recovered and target displacement vectors.
+
+| Target (px) | Measured (px) | Error (px) | SSIM |
+|---|---|---:|---:|
+| (0, 0) | (0.000, 0.000) | 0.000 | 1.000 |
+| (2, 0) | (1.917, 0.001) | 0.083 | 0.950 |
+| (0, -4) | (-0.011, -4.002) | 0.011 | 0.842 |
+| (-5, 3) | (-5.020, 2.999) | 0.020 | 0.834 |
+| (9, 0) | (8.995, -0.003) | 0.006 | 0.876 |
+| (12, -6) | (11.920, -5.990) | 0.080 | 0.766 |
+
+The largest error here was **0.083 px**. The test allows 0.25 px per vector to accommodate library differences. SSIM drops as the panel moves, even when the displacement estimate is accurate. The separate 9 px calibration above also changes the paint, which explains the different result. These six cases measure translation on one controlled image. They say little about reflections, perspective or local deformation on real vehicles.
+
 ## Tests
 
 Run `python -m unittest -v` from the repository root.
