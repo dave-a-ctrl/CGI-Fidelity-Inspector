@@ -12,6 +12,26 @@ How much of a product survives a generative edit? This Python tool compares a re
 
 I wanted to know when an image edit moves a product detail. I chose a known nine-pixel offset as a control and paired the displacement estimate with an edge overlay so an artist can check the result visually.
 
+## Corvette C7 · Difference map
+
+| Before placement correction | After placement correction |
+|---|---|
+| ![Original Corvette pose](https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-before.jpg) | ![Adjusted Corvette pose](https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-after.jpg) |
+
+![Mean absolute change across both wheels, side sill and roof line](media/contact-map.png)
+
+The body moved when I adjusted its pose on a banked road. The wheels, sill and roofline show strong changes against a relatively stable background. See the [four tire close-ups and scene measurements](https://github.com/dave-a-ctrl/Unreal-Automotive-Pipeline#four-tire-contacts) to check why the car moved.
+
+The chart averages absolute channel differences over 24 × 24 pixel tiles in two 3840 × 2160 Unreal renders. The full-frame mean was **6.033 on a 0–255 scale**. Yellow marks tiles at or above 40. Reflections, sampling noise and JPEG compression contribute too. Pixel differences alone cannot establish physical clearance or photorealism.
+
+After installing the requirements, reproduce the measurement using the published 4K files.
+
+~~~sh
+curl -fL https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-before.jpg -o before.jpg
+curl -fL https://raw.githubusercontent.com/dave-a-ctrl/Unreal-Automotive-Pipeline/e2669f24e02fbf6843b5dfdcf0067b6c5c1e366c/media/corvette-after.jpg -o after.jpg
+python contact_map.py before.jpg after.jpg
+~~~
+
 ## Lighting study · copper coupe
 
 ![Strip lighting and softbox edit above the difference map and edge overlay](media/review.png)
