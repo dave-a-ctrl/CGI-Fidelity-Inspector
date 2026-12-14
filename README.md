@@ -1,5 +1,7 @@
 # CGI Fidelity Inspector
 
+[![Image checks](https://github.com/dave-a-ctrl/CGI-Fidelity-Inspector/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/dave-a-ctrl/CGI-Fidelity-Inspector/actions/workflows/checks.yml)
+
 ![A nine-pixel shift measured at 8.97 px, with a paint color change](media/demo.gif)
 
 [Video · 6 seconds](media/demo.mp4) · [Still image](media/cover.png) · [Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl)
